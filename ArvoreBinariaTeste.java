@@ -199,7 +199,7 @@ public class ArvoreBinariaTeste{
                     pai.setFilhoEsquerdo(null);
                 }
                 else{ 
-                    pai.setFilhoEsquerdo(null);
+                    pai.setFilhoDireito(null);
                 }
             }
         }
@@ -448,6 +448,7 @@ private void valoresNaFaixaRec(No no, int a, int b, List<Integer> res) {
 
 
 }
+
 
 
 
