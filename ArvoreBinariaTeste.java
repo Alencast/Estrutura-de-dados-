@@ -176,76 +176,85 @@ public class ArvoreBinariaTeste{
         return no_atual;
     }
 
-    public Object remove(No v){ 
-
-        if(v == null){ 
-            throw new IllegalArgumentException("vazio");
-        }
-
-        Object removed = v.getValue();
-
-        //caso 1: Não tem filhos
-
-        if(isExternal(v)){ 
-
-            if(v == raiz){ 
-                raiz = null;
-                tamanho = 0; //árvore vazia;
-            }
-            else{ 
-                No pai = v.getPai();
-
-                if(pai.getFilhoEsquerdo() == v){ 
-                    pai.setFilhoEsquerdo(null);
-                }
-                else{ 
-                    pai.setFilhoDireito(null);
-                }
-            }
-        }
-
-        //caso 2: Tem apenas um filho
-        else if(v.getFilhoEsquerdo() == null ^ v.getFilhoDireito() == null){ 
-            No filho = (v.getFilhoEsquerdo() != null) ? v.getFilhoEsquerdo() : v.getFilhoDireito();
-
-            if(v == raiz){ 
-                raiz = filho;
-                filho.setPai(null);
-            }
-            else{ 
-                No pai = v.getPai();
-
-                if(pai.getFilhoEsquerdo() == v){ 
-                    pai.setFilhoEsquerdo(filho);
-                }
-                else{ 
-                    pai.setFilhoDireito(filho);
-                }
-                filho.setPai(pai);
-            }
-        }
-
-        //caso 3: Tem dois filhos
-
-        else{ 
-
-            No sucessor = v.getFilhoDireito();
-
-            while(sucessor.getFilhoEsquerdo() != null){ 
-                sucessor = sucessor.getFilhoEsquerdo();
-            }
-            
-            remove(sucessor);
-
-            v.setValue(sucessor.getValue());
-
-            return removed;
-        }
-
-        tamanho--;
-
-        return removed;        
+   public Object remove(No v) {
+    if (v == null) {
+        throw new IllegalArgumentException("vazio");
     }
+
+    Object removed = v.getValue();
+
+    // Caso 1: Não tem filhos (folha)
+    if (isExternal(v)) {
+        if (v == raiz) {
+            raiz = null;
+            tamanho = 0;
+        } else {
+            No pai = v.getPai();
+            if (pai.getFilhoEsquerdo() == v) {
+                pai.setFilhoEsquerdo(null);
+            } else {
+                pai.setFilhoDireito(null);
+            }
+            tamanho--;
+        }
+        return removed; 
+    }
+
+    // Caso 2: Tem apenas um filho
+    else if (v.getFilhoEsquerdo() == null ^ v.getFilhoDireito() == null) {
+        No filho = (v.getFilhoEsquerdo() != null) ? v.getFilhoEsquerdo() : v.getFilhoDireito();
+
+        if (v == raiz) {
+            raiz = filho;
+            filho.setPai(null);
+        } else {
+            No pai = v.getPai();
+            if (pai.getFilhoEsquerdo() == v) {
+                pai.setFilhoEsquerdo(filho);
+            } else {
+                pai.setFilhoDireito(filho);
+            }
+            filho.setPai(pai);
+        }
+        tamanho--;
+        return removed;
+    }
+
+    // Caso 3: Tem dois filhos
+    else {
+        No sucessor = v.getFilhoDireito();
+        while (sucessor.getFilhoEsquerdo() != null) {
+            sucessor = sucessor.getFilhoEsquerdo();
+        }
+
+        v.setValue(sucessor.getValue());
+        
+        if (sucessor.getFilhoEsquerdo() == null && sucessor.getFilhoDireito() == null) {
+         
+            No paiSucessor = sucessor.getPai();
+            if (paiSucessor.getFilhoEsquerdo() == sucessor) {
+                paiSucessor.setFilhoEsquerdo(null);
+            } else {
+                paiSucessor.setFilhoDireito(null);
+            }
+        } else {
+            // Sucessor tem apenas filho direito
+            No filhoSucessor = sucessor.getFilhoDireito();
+            No paiSucessor = sucessor.getPai();
+            
+            if (paiSucessor.getFilhoEsquerdo() == sucessor) {
+                paiSucessor.setFilhoEsquerdo(filhoSucessor);
+            } else {
+                paiSucessor.setFilhoDireito(filhoSucessor);
+            }
+            filhoSucessor.setPai(paiSucessor);
+        }
+        tamanho--;
+        return removed; 
+    }
+    
+
+}
 
     public Iterator<Object> elementsPreOrder(){ 
         List<Object> elementos = new ArrayList<>();
@@ -448,6 +457,7 @@ private void valoresNaFaixaRec(No no, int a, int b, List<Integer> res) {
 
 
 }
+
 
 
 
